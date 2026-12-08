@@ -1,0 +1,39 @@
+ref: QG-LOGGING
+title: Logging & Monitoring
+domain: tech
+description: Which events are logged, how logs are protected and kept, and how alerts are handled.
+mode: shared
+default_due_days: 21
+questions:
+  - ref: Q-LOG-01
+    type: long_text
+    text: Which systems send security logs to a central platform (SIEM or log store)?
+    control_refs: [A.8.15, A.8.16]
+  - ref: Q-LOG-02
+    type: single_choice
+    text: How long are security logs retained?
+    options: [Less than 90 days, 90 days to 1 year, 1 to 3 years, More than 3 years]
+    control_refs: [A.8.15]
+  - ref: Q-LOG-03
+    type: yes_no
+    text: Are logs protected against modification or deletion, including by administrators?
+    control_refs: [A.8.15]
+  - ref: Q-LOG-04
+    type: date
+    text: When were centrally collected security logs last reviewed?
+    control_refs: [A.8.15, A.8.16]
+  - ref: Q-LOG-05
+    type: long_text
+    text: Describe who receives security alerts, out-of-hours coverage, and target response times.
+    control_refs: [A.8.16]
+evidence_requests:
+  - ref: E-LOG-01
+    title: Logging and monitoring standard
+    description: Document describing log sources, retention periods and protection.
+    allowed_types: [pdf, docx]
+    control_refs: [A.8.15]
+  - ref: E-LOG-02
+    title: Log review record
+    description: A sample log or alert review (ticket, report or signed checklist) from the last quarter.
+    allowed_types: [pdf, png, xlsx, csv]
+    control_refs: [A.8.15, A.8.16]

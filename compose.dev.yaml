@@ -1,0 +1,34 @@
+# Development overrides:  docker compose -f compose.yaml -f compose.dev.yaml up --build
+# - Mailpit catches all outgoing mail (UI on http://127.0.0.1:8025)
+# - Postgres published on 127.0.0.1:5432 for local tooling
+# - development mode (relaxes production-only guards such as SMTP TLS)
+services:
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp", "/data"]
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+    ports:
+      - "127.0.0.1:8025:8025"
+    networks: [backend, frontend]
+
+  postgres:
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  migrate: &dev-env
+    environment:
+      GRC_APP__ENVIRONMENT: development
+      GRC_MAIL__HOST: mailpit
+      GRC_MAIL__PORT: "1025"
+      GRC_MAIL__SECURITY: none
+      GRC_MAIL__USERNAME: "null"
+      GRC_MAIL__PASSWORD: "null"
+      GRC_LOGGING__JSON_OUTPUT: "false"
+  app: *dev-env
+  worker: *dev-env
+  beat: *dev-env

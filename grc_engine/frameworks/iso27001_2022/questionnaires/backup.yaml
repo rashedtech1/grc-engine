@@ -1,0 +1,30 @@
+ref: QG-BACKUP
+title: Backup & Retention
+domain: tech
+description: What is backed up, how often, where copies are kept, and whether restores are tested.
+mode: shared
+default_due_days: 21
+questions:
+  - ref: Q-BAK-01
+    type: long_text
+    text: Which systems and data are backed up, how often, and what is the retention period?
+    control_refs: [A.8.13]
+  - ref: Q-BAK-02
+    type: yes_no
+    text: Is at least one backup copy kept immutable or isolated from the production environment?
+    control_refs: [A.8.13]
+  - ref: Q-BAK-03
+    type: date
+    text: When was a restore last tested successfully?
+    control_refs: [A.8.13]
+evidence_requests:
+  - ref: E-BAK-01
+    title: Backup policy
+    description: Approved backup and retention policy.
+    allowed_types: [pdf, docx]
+    control_refs: [A.8.13]
+  - ref: E-BAK-02
+    title: Restore test record
+    description: Record of the most recent restore test, including outcome and duration.
+    allowed_types: [pdf, png, xlsx]
+    control_refs: [A.8.13]

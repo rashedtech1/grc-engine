@@ -1,0 +1,56 @@
+ref: QG-ACCESS
+title: Access Control & Authentication
+domain: tech
+description: How people and services sign in to your systems, and how access is granted, reviewed and removed.
+mode: shared
+default_due_days: 21
+questions:
+  - ref: Q-ACC-01
+    type: yes_no
+    text: Is MFA required for every workforce account that can reach company systems?
+    control_refs: [A.8.5]
+  - ref: Q-ACC-02
+    type: multi_choice
+    text: Which MFA methods are allowed?
+    options: [Authenticator app, FIDO2 / passkey, Hardware token, SMS, Phone call]
+    control_refs: [A.8.5]
+  - ref: Q-ACC-03
+    type: long_text
+    text: Describe how exceptions to MFA (for example break-glass accounts) are approved and monitored.
+    required: false
+    control_refs: [A.8.5, A.8.2]
+  - ref: Q-ACC-04
+    type: single_choice
+    text: How often are user access rights reviewed by system or data owners?
+    options: [Monthly, Quarterly, Twice a year, Yearly, Not reviewed]
+    control_refs: [A.5.18]
+  - ref: Q-ACC-05
+    type: long_text
+    text: Explain how access is removed when someone leaves or changes role, including the usual time to complete.
+    control_refs: [A.5.18]
+  - ref: Q-ACC-06
+    type: long_text
+    text: Who can approve privileged (admin/owner) access, and is it time-limited (just-in-time) or standing?
+    control_refs: [A.8.2, A.5.15]
+  - ref: Q-ACC-07
+    type: yes_no
+    text: Are service-account keys and API tokens rotated on a defined schedule?
+    control_refs: [A.5.17]
+evidence_requests:
+  - ref: E-ACC-01
+    title: Access control and authentication policy
+    description: The current approved policy covering passwords, MFA, privileged access and exceptions.
+    allowed_types: [pdf, docx]
+    max_files: 3
+    control_refs: [A.5.15, A.5.17, A.8.5]
+  - ref: E-ACC-02
+    title: Most recent access review
+    description: Output of the last completed access review (export, ticket or signed checklist).
+    allowed_types: [pdf, xlsx, csv, png]
+    control_refs: [A.5.18]
+  - ref: E-ACC-03
+    title: Leaver process sample
+    description: One recent leaver ticket showing access removal and timestamps. Remove personal data you do not need.
+    allowed_types: [pdf, png]
+    required: false
+    control_refs: [A.5.18]

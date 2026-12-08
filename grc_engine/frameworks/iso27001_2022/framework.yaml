@@ -1,0 +1,17 @@
+schema_version: 1
+key: iso27001
+name: ISO/IEC 27001
+version: "2022"
+pack_version: 1.0.0
+authority: ISO/IEC
+description: >
+  Information security management system — Annex A starter set of 15 controls that
+  can be evidenced (fully or partly) from cloud configuration, plus questionnaires.
+license_note: >
+  This pack contains control identifiers and short titles and questions written
+  independently by the grc-engine authors. It does not reproduce the text of ISO/IEC
+  27001:2022, which is copyrighted. Organisations holding a licence may paste the
+  official wording into their own projects (project_controls.licensed_text).
+domains:
+  - { id: org, title: Organisational controls }
+  - { id: tech, title: Technological controls }

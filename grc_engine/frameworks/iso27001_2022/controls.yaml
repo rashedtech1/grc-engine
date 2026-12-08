@@ -1,0 +1,91 @@
+controls:
+  - ref: A.5.15
+    title: Access is granted on business need
+    domain: org
+    summary: Rules decide who may reach which information and systems; broad or public access is the exception.
+    evaluation: hybrid
+    tags: [access_control]
+  - ref: A.5.17
+    title: Sign-in secrets are managed safely
+    domain: org
+    summary: Passwords, keys and other sign-in secrets are issued, protected and renewed under defined rules.
+    evaluation: hybrid
+    tags: [access_control, credentials]
+  - ref: A.5.18
+    title: Access rights are reviewed and removed
+    domain: org
+    summary: Access is granted through a process, reviewed regularly and removed when no longer needed.
+    evaluation: hybrid
+    tags: [access_control]
+  - ref: A.5.23
+    title: Cloud services are used securely
+    domain: org
+    summary: The organisation sets and monitors security requirements for the cloud services it relies on.
+    evaluation: hybrid
+    tags: [cloud, configuration]
+  - ref: A.8.2
+    title: Admin rights are limited and protected
+    domain: tech
+    summary: Privileged access is kept to a minimum, assigned deliberately and protected with stronger safeguards.
+    evaluation: hybrid
+    tags: [access_control, privileged]
+  - ref: A.8.3
+    title: Access to information is restricted
+    domain: tech
+    summary: Data stores enforce the access rules; nothing is exposed to anonymous users by accident.
+    evaluation: automated
+    tags: [access_control, data]
+  - ref: A.8.5
+    title: Strong authentication for systems and users
+    domain: tech
+    summary: Users and services prove their identity using methods that fit the risk, such as MFA.
+    evaluation: hybrid
+    tags: [identity, mfa]
+  - ref: A.8.8
+    title: Technical weaknesses are found and fixed
+    domain: tech
+    summary: Vulnerabilities are identified, rated and remediated within defined timeframes.
+    evaluation: hybrid
+    tags: [vulnerability]
+  - ref: A.8.9
+    title: Configurations are defined and monitored
+    domain: tech
+    summary: Secure baseline configurations exist and drift from them is detected.
+    evaluation: hybrid
+    tags: [configuration]
+  - ref: A.8.13
+    title: Backups are taken and kept
+    domain: tech
+    summary: Copies of data and systems are made on schedule, retained and restorable.
+    evaluation: hybrid
+    tags: [backup, resilience]
+  - ref: A.8.15
+    title: Activity logs are produced, protected and kept
+    domain: tech
+    summary: Security-relevant events are recorded, the logs are tamper-protected and kept long enough.
+    evaluation: hybrid
+    tags: [logging]
+  - ref: A.8.16
+    title: Systems are watched for suspicious activity
+    domain: tech
+    summary: Networks, systems and applications are monitored so that anomalies are detected and acted on.
+    evaluation: hybrid
+    tags: [monitoring, detection]
+  - ref: A.8.20
+    title: Networks are secured
+    domain: tech
+    summary: Network devices and rules protect systems; management interfaces are not exposed to the internet.
+    evaluation: automated
+    tags: [network]
+  - ref: A.8.22
+    title: Networks are segmented
+    domain: tech
+    summary: Systems are separated into zones, and sensitive services are not reachable from untrusted networks.
+    evaluation: automated
+    tags: [network]
+  - ref: A.8.24
+    title: Cryptography is used and keys are managed
+    domain: tech
+    summary: Data is encrypted where required and cryptographic keys are protected and rotated.
+    evaluation: hybrid
+    tags: [cryptography]

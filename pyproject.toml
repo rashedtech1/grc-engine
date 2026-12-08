@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grc-engine"
+version = "0.1.0"
+description = "Continuous multi-cloud, multi-framework compliance and audit-evidence automation platform."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9,<3",
+    "pydantic-settings>=2.6,<3",
+    "sqlalchemy>=2.0.36,<3",
+    "alembic>=1.14,<2",
+    "psycopg[binary]>=3.2,<4",
+    "typer>=0.15",
+    "rich>=13",
+    "pyyaml>=6.0.2",
+    "argon2-cffi>=23.1",
+    "cryptography>=44",
+    "structlog>=24.4",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "celery[redis]>=5.4",
+    "redis>=5.2",
+]
+
+[project.optional-dependencies]
+azure-secrets = ["azure-identity>=1.19", "azure-keyvault-secrets>=4.9"]
+aws-secrets = ["boto3>=1.35"]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "bandit[toml]>=1.8",
+    "pip-audit>=2.7",
+    "types-PyYAML",
+    "httpx>=0.28",
+]
+
+[project.scripts]
+grc-engine = "grc_engine.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["grc_engine*"]
+
+[tool.setuptools.package-data]
+"grc_engine" = ["frameworks/**/*.yaml", "py.typed", "migrations/*.py", "migrations/*.mako", "migrations/versions/*.py"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["grc_engine/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "N", "SIM", "RUF", "PTH", "C4", "DTZ", "T20", "PL"]
+ignore = [
+    "PLR0913",  # keyword-only service signatures are intentionally explicit
+    "PLR2004",
+    "RUF012",   # SQLAlchemy __table_args__
+    "PLC0415",  # deliberate lazy imports (optional extras, CLI start-up time)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "PLR2004", "S603", "S607", "RUF001", "E501"]
+"grc_engine/cli.py" = ["PLR0917"]  # Typer commands take options as parameters
+"grc_engine/migrations/**" = ["E501", "INP001"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+warn_unreachable = true
+exclude = ["^grc_engine/migrations/"]
+
+[[tool.mypy.overrides]]
+module = ["azure.*", "boto3.*", "botocore.*", "celery.*", "kombu.*"]
+ignore_missing_imports = true
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
+
+# ---------------------------------------------------------------- bandit
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["db: requires a PostgreSQL instance (auto-started if binaries are available)"]
+filterwarnings = ["error::DeprecationWarning:grc_engine.*"]
+
+[tool.coverage.run]
+source = ["grc_engine"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

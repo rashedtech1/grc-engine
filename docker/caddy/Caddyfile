@@ -1,0 +1,52 @@
+# Reverse proxy / TLS termination for grc-engine.
+# GRC_DOMAIN: public hostname (Caddy obtains certificates automatically via ACME).
+# For local development use GRC_DOMAIN=localhost (Caddy's internal CA).
+{
+	admin off
+	servers {
+		protocols h1 h2
+	}
+}
+
+{$GRC_DOMAIN:localhost} {
+	tls {
+		protocols tls1.2 tls1.3
+	}
+
+	encode zstd gzip
+
+	request_body {
+		# largest evidence upload (uploads.max_file_mb) plus form overhead
+		max_size 110MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
+		Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+		# The application sets a nonce-based Content-Security-Policy; this is the fallback.
+		?Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+		-Server
+		-X-Powered-By
+	}
+
+	# Health endpoints are for the orchestrator only.
+	@internal path /readyz
+	respond @internal 404
+
+	reverse_proxy app:8000 {
+		header_up X-Real-IP {remote_host}
+		transport http {
+			read_timeout 120s
+			write_timeout 120s
+		}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

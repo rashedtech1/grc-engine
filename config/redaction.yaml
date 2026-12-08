@@ -1,0 +1,14 @@
+# Report redaction rules (data minimisation). Applied to fields marked
+# `sensitive` in grc_engine/providers/models.py and to the patterns below.
+#   mode: mask    -> "j***@example.com", "arn:aws:iam::1234…:user/***"
+#   mode: hash    -> stable pseudonym "usr-3f9a1c" (same input => same output per project)
+#   mode: remove  -> field omitted
+default_mode: hash
+fields:
+  principal_name: hash
+  owner_principal: hash
+  principal_id: hash
+patterns:
+  - name: email
+    regex: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+    mode: mask

@@ -1,0 +1,37 @@
+ref: QG-CRYPTO
+title: Cryptography & Key Management
+domain: tech
+description: Where encryption is applied and how cryptographic keys are created, stored, rotated and retired.
+mode: shared
+default_due_days: 21
+sensitive: true
+questions:
+  - ref: Q-CRY-01
+    type: yes_no
+    text: Is there an approved cryptography standard listing allowed algorithms and key lengths?
+    control_refs: [A.8.24]
+  - ref: Q-CRY-02
+    type: multi_choice
+    text: Where are encryption keys for production data managed?
+    options: [Cloud KMS / Key Vault (provider-managed keys), Cloud KMS / Key Vault (customer-managed keys), HSM, Application-managed, Not applicable]
+    control_refs: [A.8.24]
+  - ref: Q-CRY-03
+    type: single_choice
+    text: How often are customer-managed keys rotated?
+    options: [Every 90 days or less, Every year, Less often than yearly, Not rotated, No customer-managed keys]
+    control_refs: [A.8.24]
+  - ref: Q-CRY-04
+    type: long_text
+    text: How is data in transit protected between users, services and data stores (minimum TLS version, internal traffic)?
+    control_refs: [A.8.24]
+evidence_requests:
+  - ref: E-CRY-01
+    title: Cryptography standard
+    description: The approved cryptography and key management standard.
+    allowed_types: [pdf, docx]
+    control_refs: [A.8.24]
+  - ref: E-CRY-02
+    title: Key inventory
+    description: Export or screenshot of key inventory with rotation settings. Never upload key material.
+    allowed_types: [xlsx, csv, pdf, png]
+    control_refs: [A.8.24]

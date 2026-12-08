@@ -1,0 +1,32 @@
+ref: QG-NETWORK
+title: Network Security
+domain: tech
+description: How networks are segmented and how inbound access, especially to admin interfaces and databases, is controlled.
+mode: shared
+default_due_days: 21
+questions:
+  - ref: Q-NET-01
+    type: long_text
+    text: Describe the network zones (for example production, staging, corporate) and what may connect between them.
+    control_refs: [A.8.22]
+  - ref: Q-NET-02
+    type: single_choice
+    text: How do administrators reach servers for remote management?
+    options: [Bastion / jump host, Cloud session manager (SSM, Bastion, IAP), VPN only, Direct from the internet, Other]
+    control_refs: [A.8.20]
+  - ref: Q-NET-03
+    type: yes_no
+    text: Are firewall and security-group changes reviewed and approved before deployment?
+    control_refs: [A.8.20, A.8.9]
+evidence_requests:
+  - ref: E-NET-01
+    title: Network diagram
+    description: Current high-level network or data-flow diagram showing zones and trust boundaries.
+    allowed_types: [pdf, png, jpg]
+    control_refs: [A.8.20, A.8.22]
+  - ref: E-NET-02
+    title: Firewall rule review
+    description: Evidence of the most recent firewall/security-group rule review.
+    allowed_types: [pdf, xlsx, csv]
+    required: false
+    control_refs: [A.8.20]

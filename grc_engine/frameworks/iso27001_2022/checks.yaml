@@ -1,0 +1,57 @@
+# control -> automated checks. Checks are framework-agnostic functions over
+# normalized resources (grc_engine/checks). Params override check defaults.
+mappings:
+  - control: A.5.15
+    checks:
+      - { check_id: iam.privileged_role_sprawl, params: { max_standing_owners_per_scope: 3 } }
+      - { check_id: storage.public_access_blocked }
+  - control: A.5.17
+    checks:
+      - { check_id: iam.password_policy, params: { min_length: 14 } }
+      - { check_id: iam.credential_key_age, params: { max_age_days: 90 } }
+  - control: A.5.18
+    checks:
+      - { check_id: iam.inactive_accounts, params: { max_inactive_days: 90 } }
+  - control: A.5.23
+    checks:
+      - { check_id: posture.config_monitoring_enabled }
+  - control: A.8.2
+    checks:
+      - { check_id: iam.privileged_mfa }
+      - { check_id: iam.root_account_protected }
+      - { check_id: iam.privileged_role_sprawl, params: { max_standing_owners_per_scope: 3 } }
+  - control: A.8.3
+    checks:
+      - { check_id: storage.public_access_blocked }
+  - control: A.8.5
+    checks:
+      - { check_id: iam.mfa_human_users }
+      - { check_id: iam.privileged_mfa }
+  - control: A.8.8
+    checks:
+      - { check_id: vuln.critical_findings_sla, params: { critical_days: 15, high_days: 30 } }
+  - control: A.8.9
+    checks:
+      - { check_id: posture.config_monitoring_enabled }
+  - control: A.8.13
+    checks:
+      - { check_id: backup.database_backups, params: { min_retention_days: 7 } }
+  - control: A.8.15
+    checks:
+      - { check_id: logging.audit_trail_coverage }
+      - { check_id: logging.retention_minimum, params: { min_days: 365 } }
+  - control: A.8.16
+    checks:
+      - { check_id: monitoring.threat_detection_enabled }
+  - control: A.8.20
+    checks:
+      - { check_id: network.admin_ports_exposed, params: { admin_ports: [22, 3389, 5985, 5986] } }
+      - { check_id: network.unrestricted_ingress }
+  - control: A.8.22
+    checks:
+      - { check_id: network.unrestricted_ingress }
+      - { check_id: network.databases_not_public }
+  - control: A.8.24
+    checks:
+      - { check_id: crypto.encryption_at_rest }
+      - { check_id: crypto.kms_key_rotation, params: { max_rotation_days: 365 } }

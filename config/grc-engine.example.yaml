@@ -1,0 +1,112 @@
+# grc-engine configuration (copy to config/grc-engine.yaml or point GRC_CONFIG at it).
+#
+# SECRETS NEVER GO IN THIS FILE. Secret fields only accept references:
+#   secret://env/NAME                       environment variable (.env in development)
+#   secret://azure-keyvault/<vault>/<name>  Azure Key Vault (managed identity)
+#   secret://aws-sm/<region>/<secret-id>    AWS Secrets Manager
+# The loader rejects literal values for secret fields.
+#
+# Any value can be overridden with GRC_<SECTION>__<KEY>, e.g.
+#   GRC_REMINDERS__FIRST_START_REMINDER_AFTER_DAYS=5
+
+app:
+  environment: production          # development | test | production
+  base_url: https://grc.example.com
+  instance_name: grc-engine
+
+database:
+  url: secret://env/GRC_DB_APP_URL            # runtime role (grc_app)
+  # migration_url (owner role) is supplied ONLY to the migrate container via
+  # GRC_DATABASE__MIGRATION_URL=secret://env/GRC_DB_OWNER_URL
+  app_role: grc_app
+  pool_size: 10
+
+redis:
+  url: secret://env/GRC_REDIS_URL
+
+evidence:
+  backend: local
+  root: /var/lib/grc-engine/evidence
+
+uploads:
+  root: /var/lib/grc-engine/uploads
+  max_file_mb: 25
+  clamd_host: clamav
+  clamd_port: 3310
+
+argon2:
+  time_cost: 3
+  memory_cost_kib: 65536
+  parallelism: 4
+
+password_policy:
+  min_length: 14
+  history_size: 5
+  breached_list_path: /etc/grc-engine/breached-passwords.txt
+
+admin_auth:
+  session_idle_minutes: 15
+  session_absolute_hours: 8
+  reauth_max_age_minutes: 5
+  password_reset_token_minutes: 15
+  recovery_code_count: 10
+  ip_allowlist: []                 # e.g. ["10.0.0.0/8", "203.0.113.10/32"]
+  oidc_enabled: false
+  lockout:
+    max_failures: 5
+    window_minutes: 15
+    lockout_minutes: 15
+    progressive_delay_base_ms: 250
+    progressive_delay_max_ms: 4000
+    alert_after_lockouts: 3
+
+assignee_auth:
+  key_ttl_days: 90
+  session_idle_minutes: 30
+  session_absolute_hours: 8
+  key_requests_per_email_per_hour: 3
+  key_requests_per_ip_per_hour: 10
+  key_request_response_floor_ms: 600
+  email_otp_minutes: 10
+  lockout:
+    max_failures: 5
+    window_minutes: 15
+    lockout_minutes: 15
+
+reminders:
+  job_interval_minutes: 60
+  first_start_reminder_after_days: 3
+  start_reminder_interval_hours: 24
+  due_reminders_enabled: true
+  due_reminder_days_before: [7, 1]
+  escalation_enabled: true
+  escalate_after_reminders: 5
+
+captcha:
+  provider: altcha                 # altcha | turnstile | hcaptcha
+  hmac_key: secret://env/GRC_ALTCHA_HMAC_KEY
+  altcha_max_number: 100000
+  altcha_expiry_seconds: 600
+  # site_key: ...                  # turnstile / hcaptcha only
+  # secret_key: secret://env/GRC_CAPTCHA_SECRET
+
+mail:
+  host: smtp.example.com
+  port: 587
+  security: starttls               # starttls | tls
+  username: grc@example.com
+  password: secret://env/GRC_SMTP_PASSWORD
+  from_address: grc@example.com
+  from_name: GRC Engine
+
+keys:
+  session_signing_key: secret://env/GRC_SESSION_SIGNING_KEY
+  token_signing_key: secret://env/GRC_TOKEN_SIGNING_KEY
+  totp_encryption_key: secret://env/GRC_TOTP_ENCRYPTION_KEY
+
+logging:
+  level: INFO
+  json_output: true
+  # syslog_host: wazuh-manager.internal   # forward audit/security events to Wazuh
+  # syslog_port: 514
+  # syslog_protocol: tcp
